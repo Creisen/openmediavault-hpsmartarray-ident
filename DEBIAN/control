@@ -1,0 +1,16 @@
+Package: openmediavault-hpsmartarray-ident
+Version: 0.1.2
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Cristian <cristian@localhost>
+Depends: openmediavault (>= 8)
+Recommends: ssacli
+Description: HP Smart Array disk identification plugin for OpenMediaVault
+ Adds a native OpenMediaVault Workbench page for HP Smart Array controllers.
+ Administrators can view arrays, logical drives, physical bays, health status,
+ and turn identification LEDs on or off using ssacli.
+ .
+ Plugin de identificacion de discos para controladoras HP Smart Array en
+ OpenMediaVault. Permite ver arrays, unidades logicas, bahias fisicas, estado
+ de salud y encender o apagar LEDs de identificacion usando ssacli.

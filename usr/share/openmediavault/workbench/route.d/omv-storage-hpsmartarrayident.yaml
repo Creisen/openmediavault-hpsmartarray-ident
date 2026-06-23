@@ -1,0 +1,6 @@
+version: "1.0"
+type: route
+data:
+  url: "/storage/hpsmartarrayident"
+  title: _("HP Smart Array")
+  component: omv-storage-hpsmartarrayident-datatable-page

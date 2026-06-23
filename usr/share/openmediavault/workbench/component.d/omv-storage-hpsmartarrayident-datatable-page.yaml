@@ -1,0 +1,101 @@
+version: "1.0"
+type: component
+data:
+  name: omv-storage-hpsmartarrayident-datatable-page
+  type: datatablePage
+  config:
+    autoReload: false
+    hasSearchField: true
+    stateId: 5d5cf8ae-3155-4f1d-9d54-4e91cf0b7b9d
+    rowId: id
+    sorters:
+      - dir: asc
+        prop: bay
+    store:
+      proxy:
+        service: HpSmartArrayIdent
+        get:
+          method: getList
+    columns:
+      - name: _("Type")
+        prop: type
+        flexGrow: 1
+        sortable: true
+      - name: _("Name")
+        prop: name
+        flexGrow: 1
+        sortable: true
+      - name: _("Array")
+        prop: array
+        flexGrow: 1
+        sortable: true
+      - name: _("Bay")
+        prop: bay
+        flexGrow: 1
+        sortable: true
+      - name: _("Label")
+        prop: label
+        flexGrow: 1
+        sortable: true
+      - name: _("Detail")
+        prop: detail
+        flexGrow: 2
+        sortable: true
+      - name: _("Status")
+        prop: status
+        flexGrow: 2
+        sortable: true
+      - name: _("LED")
+        prop: ledState
+        flexGrow: 1
+        sortable: true
+      - name: _("Slot")
+        prop: slot
+        flexGrow: 1
+        sortable: true
+        hidden: true
+      - name: _("Target")
+        prop: target
+        flexGrow: 1
+        sortable: true
+        hidden: true
+      - name: _("Kind")
+        prop: kind
+        flexGrow: 1
+        sortable: true
+        hidden: true
+    actions:
+      - type: iconButton
+        icon: mdi:lightbulb-on-outline
+        tooltip: _("Turn identification LED on")
+        enabledConstraints:
+          minSelected: 1
+          maxSelected: 1
+        execute:
+          type: request
+          request:
+            service: HpSmartArrayIdent
+            method: setLed
+            params:
+              slot: "{{ _selected[0].slot }}"
+              kind: "{{ _selected[0].kind }}"
+              target: "{{ _selected[0].target }}"
+              action: "on"
+            successNotification: _("Identification LED turned on.")
+      - type: iconButton
+        icon: mdi:lightbulb-off-outline
+        tooltip: _("Turn identification LED off")
+        enabledConstraints:
+          minSelected: 1
+          maxSelected: 1
+        execute:
+          type: request
+          request:
+            service: HpSmartArrayIdent
+            method: setLed
+            params:
+              slot: "{{ _selected[0].slot }}"
+              kind: "{{ _selected[0].kind }}"
+              target: "{{ _selected[0].target }}"
+              action: "off"
+            successNotification: _("Identification LED turned off.")

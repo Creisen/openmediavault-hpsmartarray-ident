@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    rm -f /usr/share/openmediavault/engined/rpc/hpsmartarrayident.inc
+    rm -f /usr/share/openmediavault/workbench/component.d/omv-storage-hpsmartarrayident-datatable-page.yaml
+    rm -f /usr/share/openmediavault/workbench/navigation.d/omv-storage-hpsmartarrayident.yaml
+    rm -f /usr/share/openmediavault/workbench/route.d/omv-storage-hpsmartarrayident.yaml
+    rm -f /usr/sbin/omv-hpsmartarray-led
+    rm -f /usr/sbin/omv-hpsmartarray-install-ssacli
+fi
+
+exit 0

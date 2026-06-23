@@ -1,0 +1,8 @@
+version: "1.0"
+type: navigation-item
+data:
+  path: "storage.hpsmartarrayident"
+  position: 15
+  text: _("HP Smart Array")
+  icon: mdi:harddisk
+  url: "/storage/hpsmartarrayident"
